@@ -1,0 +1,12 @@
+// Data source: SecurityEvent (Windows Security Event IDs 4728, 4732, 4756).
+// TargetUserName contains the group name; MemberName identifies the added member when collected.
+SecurityEvent
+| where EventID in (4728, 4732, 4756)
+| where TargetUserName contains "Administrators"
+    or TargetUserName contains "Remote Desktop Users"
+    or TargetUserName contains "Domain Admins"
+    or TargetUserName contains "Enterprise Admins"
+    or TargetUserName contains "Schema Admins"
+| project TimeGenerated, Computer, EventID, Activity, SubjectAccount = SubjectUserName,
+          TargetGroup = TargetUserName, MemberName, SubjectDomainName, TargetDomainName
+| order by TimeGenerated desc

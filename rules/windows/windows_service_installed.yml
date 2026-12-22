@@ -1,0 +1,22 @@
+title: Windows Service Installed
+id: 3c1b02bb-9b96-4d33-9298-5c0ca032b102
+status: experimental
+description: Detects the Windows Service Control Manager event generated when a service is installed. Triage the service name, binary path, start mode, and service account.
+author: Andreas200000
+date: '2026/12/21'
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+falsepositives:
+  - Legitimate software installation, updates, endpoint management, and approved service deployment.
+level: low

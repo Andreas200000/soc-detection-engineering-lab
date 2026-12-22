@@ -1,0 +1,9 @@
+// Starting point: Sysmon Event ID 1 in an Elastic Windows/Sysmon data stream.
+// Adjust the data stream and fields after inspecting your installed integration's documents.
+FROM logs-windows.sysmon_operational-*
+| WHERE event.code == "1"
+| WHERE process.name IN ("powershell.exe", "pwsh.exe")
+| WHERE process.command_line LIKE "*-EncodedCommand*"
+    OR process.command_line LIKE "* -enc *"
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, event.code
+| SORT @timestamp DESC

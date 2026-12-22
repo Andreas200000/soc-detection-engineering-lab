@@ -1,0 +1,7 @@
+// Data source: WindowsEvent (System channel, Event ID 7045).
+// EventData is retained as a parsed dynamic object because available properties can vary by connector.
+WindowsEvent
+| where EventID == 7045 and Channel == "System"
+| extend ServiceEventData = parse_json(tostring(EventData))
+| project TimeGenerated, Computer, Provider, EventID, ServiceEventData
+| order by TimeGenerated desc

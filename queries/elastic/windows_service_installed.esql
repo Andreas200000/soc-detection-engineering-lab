@@ -1,0 +1,7 @@
+// Starting point: Windows System channel event 7045.
+// Adjust the data stream and fields after inspecting your installed integration's documents.
+FROM logs-windows.system-*
+| WHERE event.code == "7045"
+| WHERE winlog.channel == "System"
+| KEEP @timestamp, host.name, winlog.channel, event.code, winlog.event_data
+| SORT @timestamp DESC

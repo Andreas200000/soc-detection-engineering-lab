@@ -1,0 +1,10 @@
+// Data source: SecurityEvent (Windows Security Event ID 4688).
+// Requires process command-line auditing to be enabled and CommandLine to be populated.
+SecurityEvent
+| where EventID == 4688
+| where NewProcessName endswith @"\powershell.exe"
+    or NewProcessName endswith @"\pwsh.exe"
+| where CommandLine contains "-EncodedCommand"
+    or CommandLine contains " -enc "
+| project TimeGenerated, Computer, Account, NewProcessName, CommandLine, SubjectUserName, SubjectDomainName
+| order by TimeGenerated desc

@@ -1,0 +1,12 @@
+// Starting point: Windows Security events for additions to global, local, or universal groups.
+// Adjust the data stream and winlog field mappings for your Elastic integration/version.
+FROM logs-windows.security-*
+| WHERE event.code IN ("4728", "4732", "4756")
+| WHERE winlog.event_data.TargetUserName LIKE "*Administrators*"
+    OR winlog.event_data.TargetUserName LIKE "*Remote Desktop Users*"
+    OR winlog.event_data.TargetUserName LIKE "*Domain Admins*"
+    OR winlog.event_data.TargetUserName LIKE "*Enterprise Admins*"
+    OR winlog.event_data.TargetUserName LIKE "*Schema Admins*"
+| KEEP @timestamp, host.name, event.code, user.name,
+       winlog.event_data.TargetUserName, winlog.event_data.MemberName
+| SORT @timestamp DESC
